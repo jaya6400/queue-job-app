@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-100 text-gray-900;
+}
+
+.table-container {
+  @apply w-full max-w-6xl mx-auto mt-8 p-4 bg-white rounded-2xl shadow-md;
+}
+
+.table-header {
+  @apply text-left py-2 px-4 font-semibold text-gray-700 bg-gray-200;
+}
+
+.table-cell {
+  @apply py-2 px-4 border-b border-gray-100;
+}

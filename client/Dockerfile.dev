@@ -1,0 +1,20 @@
+# client/Dockerfile.dev
+FROM node:20-alpine
+
+# Create app directory
+WORKDIR /usr/src/app
+
+# Install dependencies first (leverage Docker cache)
+COPY package*.json ./
+COPY tsconfig.json ./
+# copy only lockfile and package.json to install deps
+RUN npm ci
+
+# Copy the rest of the app
+COPY . .
+
+# Expose port (Next dev server)
+EXPOSE 3000
+
+# Default command for dev (we'll override in compose if needed)
+CMD ["npm", "run", "dev"]
