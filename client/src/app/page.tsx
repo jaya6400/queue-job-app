@@ -3,9 +3,8 @@ import ImportHistoryTable from "../app/components/ImportHistoryTable";
 async function getImportLogs() {
   // In real app, fetch from backend API
   // Example endpoint: http://localhost:4000/api/import-logs
-  const res = await fetch("http://localhost:4000/api/import-logs", {
-    cache: "no-store", // disable caching for dev
-  });
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+  const res = await fetch(`${apiUrl}/api/import-logs`, { cache: "no-store" });  
 
   if (!res.ok) {
     return [];
