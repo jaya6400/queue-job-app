@@ -1,6 +1,6 @@
-# 🧩 Job Import System — Full Stack (Next.js + ExpressJS + Redis + MongoDB)
+# 🧩 Job Import System — Full Stack (Next.js + Express.js + Redis + MongoDB)
 
-A scalable job import system that fetches job listings from external XML APIs, queues them using **Redis + BullMQ**, imports them into **MongoDB** with worker processes, and provides an **Admin UI (Next.js)** to view import history.
+A scalable job import system that fetches job listings from external XML APIs, queues them using **Redis + BullMQ**, imports them into **MongoDB** with worker processes, and provides an **Admin UI (Next.js)** to view import history and **Express.js** backend.
 
 Demo Link: 
 ---
@@ -63,10 +63,11 @@ Next.js UI (View import history)
 
 ### 1️⃣ Clone the repo
 ```
-git clone https://github.com/your-username/job-import-system.git
-cd job-import-system
+git clone https://github.com/jaya6400/queue-job-app.git
+cd queue-job-app
 ```
 2️⃣ Environment setup
+
 Create /server/.env:
 ```
 PORT=4000
@@ -91,13 +92,16 @@ This starts:
 
 💾 redis → Redis (port 6379)
 
-🌐 Access URLs
-Service	URL
-Frontend (Next.js)	http://localhost:3000
-Backend API	http://localhost:4000/api/import-logs
-Enqueue test route	http://localhost:4000/api/enqueue-test-job
+🌐 Access Service URLs:
 
-🛠 Development & Debugging Commands
+- Frontend (Next.js)	http://localhost:3000
+  
+- Backend API	http://localhost:4000/api/import-logs
+
+- Enqueue test route	http://localhost:4000/api/enqueue-test-job
+
+🛠 Development & Debugging Commands:
+
 Enter a running container (example: server)
 ```
 docker exec -it queue-job-app-server-1 bash
@@ -115,10 +119,13 @@ Recreate and start all containers in detached mode
 docker-compose -f docker-compose.dev.yml up --force-recreate -d
 ```
 🧩 Key Routes
+
 GET /api/import-logs
+
 Returns all import history logs from MongoDB.
 
 GET /api/enqueue-test-job
+
 Adds a dummy job import to queue (for testing).
 
 ⏰ Cron Jobs
@@ -132,10 +139,12 @@ Queues each batch for the worker to process.
 
 Logs results in importlogs collection.
 
-🧱 MongoDB Collections
-Collection	Description
-jobs	Stores all imported job data
-importlogs	Tracks each import run (total, new, updated, failed)
+🧱 MongoDB Collections:
+
+Collection	Description:
+jobs-	Stores all imported job data
+
+importlogs-	Tracks each import run (total, new, updated, failed)
 
 🧾 Import Log Schema Example
 ```json
@@ -159,5 +168,7 @@ importlogs	Tracks each import run (total, new, updated, failed)
 🧑‍💼 Author
 
 Developed by: Jaya Dubey
+
 Stack: MERN + Redis + BullMQ + Docker
+
 Date: November 2025
