@@ -59,7 +59,7 @@ const ImportHistoryTable: React.FC<Props> = ({ logs }) => {
                   {log.failedJobs}
                 </td>
                 <td className="table-cell text-center">
-                  {new Date(log.timestamp).toLocaleString()}
+                  {new Date(log.timestamp).toISOString()}
                 </td>
               </tr>
             ))
