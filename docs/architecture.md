@@ -86,6 +86,7 @@ Figure:
 - Maintainability	Clear module boundaries: cron, services, workers, routes.
 
 🧩 Deployment Model: 🐳 Dockerized Setup
+
 Each service runs in its own container:
   - client → Next.js frontend
   - server → Node.js backend + cron + workers
@@ -99,7 +100,8 @@ Docker Compose handles service linking and environment networking.
  - MongoDB and Redis use internal Docker network (not exposed to the public).
  - HTTPS APIs fetched securely using built-in Node TLS libraries.
 
-🚀 Future Enhancements
+🚀 Future Enhancements:
+
 ✅ Add authentication to the admin dashboard.
 
 ✅ Add pagination and filtering to import logs.
