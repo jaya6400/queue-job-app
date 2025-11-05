@@ -4,6 +4,9 @@ A scalable job import system that fetches job listings from external XML APIs, q
 
 **Demo Link:**
 
+<Image width="866" height="454" alt="Capture" src="https://github.com/user-attachments/assets/21f7f87e-8b87-4785-9e41-d2fc7e277982" />
+
+
 ---
 
 ## 🚀 Features
