@@ -2,7 +2,8 @@
 
 A scalable job import system that fetches job listings from external XML APIs, queues them using **Redis + BullMQ**, imports them into **MongoDB** with worker processes, and provides an **Admin UI (Next.js)** to view import history and **Express.js** backend.
 
-Demo Link: 
+**Demo Link:**
+
 ---
 
 ## 🚀 Features
@@ -121,30 +122,28 @@ docker-compose -f docker-compose.dev.yml up --force-recreate -d
 🧩 Key Routes
 
 GET /api/import-logs
-
-Returns all import history logs from MongoDB.
+  - Returns all import history logs from MongoDB.
 
 GET /api/enqueue-test-job
-
-Adds a dummy job import to queue (for testing).
+  - Adds a dummy job import to queue (for testing).
 
 ⏰ Cron Jobs
-Runs every hour automatically.
+  - Runs every hour automatically.
 
-Fetches data from all feed URLs in jobService.ts.
+  - Fetches data from all feed URLs in jobService.ts.
 
-Parses XML → JSON → normalized structure.
+  - Parses XML → JSON → normalized structure.
 
-Queues each batch for the worker to process.
+  - Queues each batch for the worker to process.
 
-Logs results in importlogs collection.
+  - Logs results in importlogs collection.
 
 🧱 MongoDB Collections:
 
 Collection	Description:
-jobs-	Stores all imported job data
+  - jobs-	Stores all imported job data
 
-importlogs-	Tracks each import run (total, new, updated, failed)
+  - importlogs-	Tracks each import run (total, new, updated, failed)
 
 🧾 Import Log Schema Example
 ```json
