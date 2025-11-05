@@ -6,10 +6,10 @@
 
 This system automates **job data ingestion** from multiple external XML feeds into MongoDB using a **queue-based background architecture** for scalability, reliability, and observability.
 
-The design separates fetching, processing, and storing data into independent layers powered by **Redis**, **BullMQ**, and **Node.js workers**.
+The design separates fetching, processing, and storing data into independent layers powered by **Redis**, **BullMQ**, and **Node.js/Express.js workers**.
 
-Diagram:
-  - 
+<Image width="1536" height="1024" alt="diagram-queue-system" src="https://github.com/user-attachments/assets/65eec10a-06ae-4d42-b565-74389bb0ee3c" />
+
 ---
 
 ## 📂 Core Components
@@ -50,73 +50,58 @@ Diagram:
     "timestamp": "2025-11-05T12:00:00.000Z"
   }
 5️⃣ Next.js Frontend
-Admin interface to view Import History.
+  - Admin interface to view Import History.
 
 Displays columns:
-
-File Name
-
-Total
-
-New
-
-Updated
-
-Failed
-
-Timestamp
+  - File Name
+  - Total
+  - New
+  - Updated
+  - Failed
+  - Timestamp
 
 Fetches /api/import-logs from backend API.
 
-⚙️ Data Flow
-🔁 End-to-End Flow
-Cron Job triggers the importJobsFromFeed() function hourly.
+⚙️ Data Flow:
 
-Job Service fetches XML feeds, parses and normalizes them.
-
-Parsed jobs are queued into Redis (BullMQ).
-
-Worker consumes the queue, imports jobs into MongoDB.
-
-Import logs are recorded for each batch.
-
-Next.js frontend fetches and displays import history.
+🔁 End-to-End Flow:
+- Cron Job triggers the importJobsFromFeed() function hourly.
+- Job Service fetches XML feeds, parses and normalizes them.
+- Parsed jobs are queued into Redis (BullMQ).
+- Worker consumes the queue, imports jobs into MongoDB.
+- Import logs are recorded for each batch.
+- Next.js frontend fetches and displays import history.
 
 🧮 Architecture Diagram
 
-Figure: System data flow from external job feeds → cron job → Redis queue → worker → MongoDB → frontend.
+Figure: 
+  - System data flow from external job feeds → cron job → Redis queue → worker → MongoDB → frontend.
 
-🧠 Design Decisions
-Concern	Design
-Scalability	Queue separates fetch and database write stages for independent scaling.
-Fault Tolerance	Failed jobs are retried automatically with BullMQ.
-Observability	Each import run logged in importlogs for monitoring and debugging.
-Extensibility	Easy to add new job APIs — just append feed URLs in jobService.ts.
-Performance	Uses concurrency in worker for parallel job imports.
-Maintainability	Clear module boundaries: cron, services, workers, routes.
+🧠 Design Decisions:
+- Scalability	Queue separates fetch and database write stages for independent scaling.
+- Fault Tolerance	Failed jobs are retried automatically with BullMQ.
+- Observability	Each import run logged in importlogs for monitoring and debugging.
+- Extensibility	Easy to add new job APIs — just append feed URLs in jobService.ts.
+- Performance	Uses concurrency in worker for parallel job imports.
+- Maintainability	Clear module boundaries: cron, services, workers, routes.
 
-🧩 Deployment Model
-🐳 Dockerized Setup
+🧩 Deployment Model: 🐳 Dockerized Setup
+
 Each service runs in its own container:
-
-client → Next.js frontend
-
-server → Node.js backend + cron + workers
-
-redis → Queue store
-
-mongo → Database
+  - client → Next.js frontend
+  - server → Node.js backend + cron + workers
+  - redis → Queue store
+  - mongo → Database
 
 Docker Compose handles service linking and environment networking.
 
 🔐 Security & Environment
-Sensitive URLs and credentials stored in .env files.
+ - Sensitive URLs and credentials stored in .env files.
+ - MongoDB and Redis use internal Docker network (not exposed to the public).
+ - HTTPS APIs fetched securely using built-in Node TLS libraries.
 
-MongoDB and Redis use internal Docker network (not exposed to the public).
+🚀 Future Enhancements:
 
-HTTPS APIs fetched securely using built-in Node TLS libraries.
-
-🚀 Future Enhancements
 ✅ Add authentication to the admin dashboard.
 
 ✅ Add pagination and filtering to import logs.
