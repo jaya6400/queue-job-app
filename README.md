@@ -1,4 +1,4 @@
-# 🧩 Job Import System — Full Stack (Next.js + Node + Redis + MongoDB)
+# 🧩 Job Import System — Full Stack (Next.js + ExpressJS + Redis + MongoDB)
 
 A scalable job import system that fetches job listings from external XML APIs, queues them using **Redis + BullMQ**, imports them into **MongoDB** with worker processes, and provides an **Admin UI (Next.js)** to view import history.
 
